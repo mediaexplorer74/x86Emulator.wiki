@@ -135,7 +135,7 @@ DMA - Direct Memory Access, механизм, использующийся дл�
 ## Функции
 
 Пример маскирования канала DMA:
-
+```
 int DMAMasks; // В DMAMasks хранится информация о маскировании всех 8 каналов DMA
   
 void SetDMAMask(int channel)
@@ -146,9 +146,10 @@ void SetDMAMask(int channel)
     else
         outportb(0x0f, DMAMasks&0x0f); // используется WAMR DMA-1
 }
+```
 
 Размаскирование канала:
-
+```
 void ClearDMAMask(int channel)
 {
     DMAMasks &= (~(1<<channel));
@@ -157,9 +158,10 @@ void ClearDMAMask(int channel)
     else
         outportb(0x0f, DMAMasks&0x0f);
 }
+```
 
 Сброс триггера байтов:
-
+```
 void ClearDMAByteTrigger(int channel)
 {
     if (channel<4)
@@ -167,9 +169,10 @@ void ClearDMAByteTrigger(int channel)
     else
         outportb(0xd8, 0xaa); // всё равно какое значение писать
 }
+```
 
 Установка режима работы DMA:
-
+```
 void SetDMAWorkMode(int channel, int mode)
 {
     int chan=channel&0x07; // chan - номер канала, mode - режим
@@ -179,9 +182,10 @@ void SetDMAWorkMode(int channel, int mode)
     else
         outportb(0xd6, ((mode&0xfc)|(Chan&0x3)));
 }
+```
 
 Пример записи адреса буфера для канала 2 контроллера DMA-1:
-
+```
 void SetDMABufferAddress_ch2(int address)
 {
     // триггер байтов должен быть сброшен
@@ -189,9 +193,10 @@ void SetDMABufferAddress_ch2(int address)
     outportb(0x04, address>>8);
     outportb(0x81, address>>16);
 }
+```
 
 Пример установки счётчика слов для канала 2 контроллера DMA-1:
-
+```
 void SetDMACycles_ch2(int cycles)
 {
     // триггер байтов должен быть сброшен
@@ -199,9 +204,10 @@ void SetDMACycles_ch2(int cycles)
     outportb(0x05, counter);
     outportb(0x05, counter>>8);
 }
+```
 
 Пример инициализации канала DMA контроллера FDC для чтения:
-
+```
     // подготовка канала 2 к приёму данных от FDC
     SetDMAMask(2); // маскировать канал на время операций
     ClearDMAByteTrigger(2); // сбросить триггер байтов для канала 2
@@ -210,5 +216,5 @@ void SetDMACycles_ch2(int cycles)
     SetDMACycles_ch2(512); // 512 = размер сектора диска
     ClearDMAMask(2); // размаскировать канал 2
     // подача команды контроллеру на чтение сектора
-
+```
 
